@@ -5,7 +5,7 @@ import { apiFetch, ApiError } from '@/api/fetcher';
 import { qk } from '@/lib/query-keys';
 import type { BomItem } from '@/features/parts/types';
 
-export function useBom(assemblyId: string, expandDepth = 1) {
+export function useBom(assemblyId: string, expandDepth = 1, enabled = true) {
   const query = useQuery({
     queryKey: qk.bom(assemblyId, expandDepth),
     queryFn: async () => {
@@ -20,7 +20,7 @@ export function useBom(assemblyId: string, expandDepth = 1) {
         throw new ApiError(0, 'Failed to fetch BOM data', 'UNKNOWN_ERROR', error);
       }
     },
-    enabled: Boolean(assemblyId),
+    enabled: Boolean(assemblyId) && enabled,
     staleTime: 30_000,
     retry: (failureCount, error) => {
       // Don't retry on client errors (4xx), only on server errors (5xx) and network errors

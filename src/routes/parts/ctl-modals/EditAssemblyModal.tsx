@@ -331,8 +331,12 @@ export function EditAssemblyModal({ open, onOpenChange, part }: EditAssemblyModa
   // Fetch the latest part data when modal opens
   const { data: latestPart, refetch: refetchPart } = usePartById(part?.id || '', !!part?.id && open);
   
-  // Fetch BOM data separately for assemblies
-  const { data: bomData, refetch: refetchBom } = useBom(part?.id || '', 1);
+  // Fetch BOM data separately for assemblies only
+  const { data: bomData, refetch: refetchBom } = useBom(
+    part?.id || '', 
+    1,
+    !!part?.id && open && part?.part_type === 'ASSEMBLY'
+  );
 
   const form = useForm<AssemblyUpdateInput>({
     resolver: zodResolver(zAssemblyUpdate),
